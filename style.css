@@ -1,0 +1,112 @@
+/* --- 1. МОБИЛЬНЫЙ ВИД (Mobile-first) --- */
+html {
+    scroll-behavior: smooth; /* Плавная прокрутка */
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+header, footer {
+    background-color: #2c3e50;
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Одноколоночная сетка, зазор 10px */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+}
+
+.card {
+    margin: 0;
+    background: white;
+    padding: 15px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+figcaption {
+    padding-top: 10px;
+    font-style: italic;
+}
+
+/* --- 2. ПЛАНШЕТНЫЙ ВИД (772px) --- */
+@media screen and (min-width: 772px) {
+    .grid-container {
+        grid-template-columns: 1fr 1fr; /* Две колонки */
+    }
+
+    .card {
+        border-radius: 50%; /* Круглая форма */
+        overflow: hidden; /* Чтобы картинка не вылезала за круги */
+        aspect-ratio: 1 / 1; /* Соотношение сторон для идеального круга */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* Последняя фигура занимает две колонки */
+    .card:last-child {
+        grid-column: span 2;
+        border-radius: 50px; /* Для растянутой фигуры делаем просто закругление */
+        aspect-ratio: auto;
+    }
+}
+
+/* --- 3. БОЛЬШОЙ ЭКРАН (992px) --- */
+@media screen and (min-width: 992px) {
+    .grid-container {
+        grid-template-columns: 1fr 1fr 1fr; /* Три колонки */
+    }
+
+    .card {
+        border-radius: 0; /* Удаляем радиус (по ТЗ) */
+        aspect-ratio: auto;
+    }
+
+    /* Каждая третья фигура занимает две колонки */
+    .card:nth-child(3n) {
+        grid-column: span 2;
+    }
+}
+
+/* --- 4. СОКРАЩЕНИЕ ДВИЖЕНИЯ --- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto; /* Убираем плавную прокрутку */
+    }
+}
+
+/* --- 5. ТЕМНАЯ ТЕМА --- */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1a1a1a;
+    }
+
+    .card {
+        background-color: #333; /* Темный фон */
+        color: #fffacd; /* Светло-желтый текст для контраста */
+        border: 2px solid #000; /* Черная граница */
+    }
+
+    header, footer {
+        background-color: #000;
+    }
+}
